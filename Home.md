@@ -59,6 +59,7 @@ public class HrService implements UserDetailsService {
     }
 }
 ```
+
 ### 三.资源role设计
 FilterInvocationSecurityMetadataSource接口所要实现的功能就是根据Url，获取访问该Url所需要的全部权限
 因此这里我们通过一个 UrlFilterInvocationSecurityMetadataSource类实现该接口
@@ -103,7 +104,7 @@ public class UrlFilterInvocationSecurityMetadataSource implements FilterInvocati
     }
 }
 ```
-这段代码的核心是先用menuService从menu表中查出url pattern（即匹配规则/admin/**）与role之间的关系，查询得到一个List<Menu>,其中menu即拥有上面两个属性。接下来只需要不断匹配即可查询到访问的url所需的roles了。
+这段代码的核心是先用menuService从menu表中查出url pattern（即匹配规则/admin/**）与role之间的关系，查询得到一个List,List中menu即拥有上面两个属性。接下来只需要不断匹配即可查询到访问的url所需的roles了。
 tips：当查询的roles为空时，设置一个登陆访问的逻辑即可。
 
 ### 四.自定义AccessDecisionManager
@@ -148,6 +149,7 @@ public class UrlAccessDecisionManager implements AccessDecisionManager {
     }
 }
 ```
+
 ### 五.自定义不匹配时的403错误响应
 ```java
 @Component
@@ -163,6 +165,7 @@ public class AuthenticationAccessDeniedHandler implements AccessDeniedHandler {
     }
 }
 ```
+
 ### 六.webconfig配置
 1.通过
 ```java
