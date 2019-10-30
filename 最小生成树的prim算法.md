@@ -62,7 +62,7 @@ public List<Edge> generateMinTreePrim(T first){
 ```
 
 
-   我们知道，prim算法的关键是找到离当前生成树最近的点，在这段代码中，我们用map来存储。其中key为不在当前生成树的点，value为该点到生成树最短的距离。
+   我们知道，prim算法的关键是找到离当前生成树最近的点，在这段代码中，我们用map来存储。其中key为不在当前生成树的点，value为该点到生成树最短的距离。这样我们只需要遍历map即可找到最近的点和边。
 
    第一步我们先对map进行初始化，此时key包含有所有顶点，但value中的edge=new Edge(vertex, vertex, Double.MAX_VALUE);这时我们便可以以指定的first开始我们的循环。循环的目的应当是不断地更新map(即把map中的点一个个删除加入到生成树中直至map为空，并且更新剩余点的edge)，最终把最短边加入到结果result。
 
