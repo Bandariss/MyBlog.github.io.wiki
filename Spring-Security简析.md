@@ -12,6 +12,8 @@
 2.role是角色表，name字段表示角色的英文名称，按照SpringSecurity的规范，将以ROLE_开始，nameZh字段表示角色的中文名称。
 在这个项目中，只要访问者的role在访问所需的roles中，即可成功访问。
 
+3.menu_role,hr_role为中间表，用于联系hr，role，menu三个表
+
 ### 二.用户role设计
 我们首先需要定义一个实现UserDetails接口的用户类
 ```java
