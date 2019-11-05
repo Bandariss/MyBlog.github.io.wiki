@@ -15,6 +15,10 @@
 3.menu_role,hr_role为中间表，用于联系hr，role，menu三个表
 
 ### 二.用户role设计
+
+**原理**：在后面的登录中，我们需要获取Hr类对应的role。在Spring Security中，我们只需要用UserDetails封装对象，再使用UserDetailsService来获取对象信息即可。
+
+
 我们首先需要定义一个实现UserDetails接口的用户类
 ```java
 public class Hr implements UserDetails {
@@ -34,6 +38,7 @@ public class Hr implements UserDetails {
 ```
 根据上面的校验逻辑，我们需要得到用户的roles列表才能在后面进行校验。因此我们实现getAuthorities方法获取当前用户所具有的角色，构造SimpleGrantedAuthority然后返回。
 ```java
+@Override
 public Collection<? extends GrantedAuthority> getAuthorities() {
     List<GrantedAuthority> authorities = new ArrayList<>();
     for (Role role : roles) {
@@ -42,7 +47,7 @@ public Collection<? extends GrantedAuthority> getAuthorities() {
     return authorities;
 }
 ```
-同时，我们还需要创建HrService，用来执行登录等操作，HrService需要实现UserDetailsService接口，如下：
+同时，我们还需要创建HrService，用来执行登录等操作，HrService需要实现UserDetailsService接口，为了获取用户信息，我们override了loadbyusername方法。具体代码如下：
 ```java
 @Service
 @Transactional
