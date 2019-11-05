@@ -171,7 +171,7 @@ public class AuthenticationAccessDeniedHandler implements AccessDeniedHandler {
 ```java
 @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(hrService);
+        auth.userDetailsService(hrService).passwordEncoder(new BCryptPasswordEncoder());//userDetailsService验证，获取用户的role;
     }
 ```
 配置user的权限获取方法。
